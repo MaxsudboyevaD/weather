@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #2563eb, #60a5fa);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px #00000025;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: gray;
+            margin-bottom: 25px;
+        }
+
+        .search {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            min-width: 0;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #2563eb;
+        }
+
+        button {
+            padding: 13px 17px;
+            border: none;
+            border-radius: 10px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .weather {
+            text-align: center;
+            display: none;
+        }
+
+        .city {
+            color: #1e293b;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .icon {
+            font-size: 75px;
+            margin-bottom: 10px;
+        }
+
+        .temperature {
+            font-size: 55px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .description {
+            color: gray;
+            font-size: 18px;
+            margin: 10px 0 25px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .detail-card {
+            background: #eff6ff;
+            padding: 18px 10px;
+            border-radius: 12px;
+        }
+
+        .detail-card p {
+            color: gray;
+            margin-bottom: 8px;
+        }
+
+        .detail-card h3 {
+            color: #2563eb;
+        }
+
+        .message {
+            text-align: center;
+            color: #64748b;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 380px) {
+            .container {
+                padding: 20px;
+            }
+
+            button {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🌤️ Weather App</h1>
+
+        <p class="subtitle">
+            Ob-havoni bilib oling
+        </p>
+
+        <div class="search">
+
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Shahar nomini kiriting..."
+            >
+
+            <button id="searchBtn">Qidirish</button>
+
+        </div>
+
+        <div class="weather" id="weather">
+
+            <h2 class="city" id="city">Toshkent</h2>
+
+            <div class="icon" id="icon">☀️</div>
+
+            <div class="temperature" id="temperature">
+                0°C
+            </div>
+
+            <p class="description" id="description">
+                Quyoshli
+            </p>
+
+            <div class="details">
+
+                <div class="detail-card">
+                    <p>💧 Namlik</p>
+                    <h3 id="humidity">0%</h3>
+                </div>
+
+                <div class="detail-card">
+                    <p>💨 Shamol</p>
+                    <h3 id="wind">0 km/h</h3>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="message" id="message">
+            Shahar nomini yozing va qidiring.
+        </p>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
